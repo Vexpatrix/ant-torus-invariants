@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Affine invariants and exact recurrence scales for Langton's ant on a torus},pdfauthor={Daniel Duncan}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{oddcount}{Closed-form count}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\I}{\mathcal I}
+\title{Affine invariants and exact recurrence scales\\ for Langton's ant on a torus}
+\author{Daniel Duncan\\[2pt]
+  \normalsize Independent Researcher\\
+  \normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{22 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a finite rectangular torus, Langton's ant preserves row and column parities with corrections for the ant's position and heading. I classify all affine invariants with coefficients in any abelian group by closing a local charge potential around both periodic directions. On even-by-even boards, checkerboard complementation reduces the blank state's invariant class to binary matrices with prescribed margins modulo four. Exact counts of this class and its time-symmetric states give a recurrence reference scale without orbit simulation. On the \(10\times10\) torus the scale is approximately \(7.1891\times10^{11}\) steps. I independently reproduce Harris's reported blank period of \(150\,192\,928\,160\) steps. A 24-step orbit in the blank invariant class on every even \(m\times6\) torus with \(m\ge6\) illustrates what the invariants leave undetermined.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Langton's ant, conserved quantities, reversible permutations, binary matrices.
+
+\section{Introduction}
+
+Langton's ant \cite[Section~11.2]{langton} turns right on white and left on black, flips the cell it just read, and advances one step. The rule is invertible. On a finite torus the ant therefore eventually returns to its initial state, even when that state is an entirely white grid. The length of this return can be much smaller than the scale suggested by the size of the full phase space.
+
+Several ingredients of this problem are known. Gale, Propp, Sutherland and Troubetzkoy used the horizontal and vertical checkerboard structure in their study of the ant \cite{gale}. In a public discussion of torus periods, Ledbetter gave the conserved row and column parities with their heading-dependent offsets \cite{ledbetter}. Jillhewar derived the local affine charge equations on the plane, including the four-torsion bound on coefficients and a four-corner condition. His strip potentials also give a closing obstruction in one lattice direction \cite[Proposition~5.3 and Eq.~(17)]{jillhewar}. Tsukiji and Hagiwara study repeatability for a generalized planar ant, and Hagiwara and Tsukiji study computational hardness on a twisted torus \cite{tsukiji,hagiwara}.
+
+Theorem~\ref{thm:class} follows directly from the one-step rule. Its proof derives the local equations and imposes both periodic closing conditions. The resulting affine labels give closed counts on odd-by-odd tori and polynomial-time counts on tori with an even side. The matrix computation uses the roots-of-unity method of Mukherjee and Mukherjee \cite{mukherjee}, with phases for prescribed residues and modified filters for the time-reversal fixed sets. The counts give a reference scale for the measured \(10\times10\) blank return and for exact small-board comparisons with a random-involution model \cite{roberts}. The 24-step family shows that even the complete affine label can contain more than one orbit.
+
+\section{Affine invariants}
+
+Let \(m,n\ge2\), with \(m\) rows and \(n\) columns. A position \(p=(x,y)\in\Z_n\times\Z_m\) has column \(x\) and row \(y\). The heading \(h\) is the direction of the preceding step, and \(N,E,S,W\) are numbered \(0,1,2,3\). North increases \(y\). Write \(R\) and \(L\) for the right and left quarter turns. If \(G\) is an abelian group, denote by \(\I_G\) the group of conserved functions of the form
+\[
+Q(g,p,h)=\sum_c w(c)g(c)+f(p,h),\qquad w(c), f(p,h)\in G,
+\]
+where \(g(c)\in\{0,1\}\). Write \(G[j]=\{a\in G:ja=0\}\).
+
+\begin{theorem}\label{thm:class}
+The group \(\I_G\) is isomorphic to
+\[
+G^c\oplus G[4]^{\,r-c}\oplus G[2]^{\,s},
+\]
+with the parameters below. The \(G^c\) terms are constants on the connected components of the move graph on positions and headings.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Side lengths & \(c\) & \(r\) & \(s\)\\
+\midrule
+Both odd & \(1\) & \(2\) & \(m+n-2\)\\
+\(m\) even, \(n\) odd & \(1\) & \(n+1\) & \(m-1\)\\
+\(m\) odd, \(n\) even & \(1\) & \(m+1\) & \(n-1\)\\
+Both even & \(2\) & \(m+n-1\) & \(2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, \(\I_{\Z/4}\cong(\Z/4)^r\oplus(\Z/2)^s\).
+\end{theorem}
+
+\subsection{The mod-two equations}
+
+The conserved functions over \(\Ftwo\) include the corrected column and row parities
+\[
+Q_j=\sum_y g(j,y)+\ind{x=j,\ h\text{ vertical}},\qquad
+R_i=\sum_x g(x,i)+\ind{y=i,\ h\text{ horizontal}}.
+\]
+On an even-by-even torus there is also the alignment \(x+y+\ind{h\text{ vertical}}\). To see completeness, write conservation as
+\begin{equation}\label{eq:local}
+ f(p+Rh,Rh)=f(p,h)-w(p),\qquad
+ f(p+Lh,Lh)=f(p,h)+w(p).
+\end{equation}
+Opposite headings at the same cell have the same two successors. Over \(\Ftwo\), their offsets are equal. With \(a\) the horizontal offset and \(b\) the vertical offset, \eqref{eq:local} becomes
+\[
+a(p+e_x)=a(p-e_x)=b(p)+w(p),\qquad
+b(p+e_y)=b(p-e_y)=a(p)+w(p).
+\]
+Thus \(a\) is 2-periodic in \(x\), \(b\) is 2-periodic in \(y\), and
+\(a(p)+a(p+e_x)=b(p)+b(p+e_y)\). The left side depends only on \(y\), the right only on \(x\). They equal a constant \(\kappa\), which must vanish if either side length is odd. Hence one can write \(a(x,y)=\lambda(y)+\kappa(x+y)\) and \(b(x,y)=\mu(x)+\kappa(x+y+1)\), interpreting the terms with \(\kappa\) only when both sides are even. Since \(w(p)=a(p+e_x)+b(p)=\lambda(y)+\mu(x)\), this gives exactly the row, column and alignment generators above. On the white grid a horizontal heading in row \(i\) singles out \(R_i\), and a vertical heading in column \(j\) singles out \(Q_j\). Changing the column of the horizontal test pose by one preserves the parities and flips the alignment when it is defined. Thus the generators are independent and the dimension \(d\) is \(m+n\) with an odd side and \(m+n+1\) with both sides even.
+
+The invariants with \(w=0\) are functions constant on the move-graph components. Their dimension over \(\Ftwo\) is \(c\), since the component indicators form a basis. The formulas for \(a,b\) show that this space is spanned by the constant and, when both sides are even, the alignment. This gives the stated \(c\).
+
+\subsection{Which mod-two invariants lift}
+
+Comparing the two equations \eqref{eq:local} for \(h\) and \(-h\) gives both \(f(p,-h)=f(p,h)+2w(p)\) and \(f(p,-h)=f(p,h)-2w(p)\). In particular \(4w(p)=0\). Work now modulo four and set \(a(p)=f(p,E)\), \(b(p)=f(p,N)\). The independent equations are
+\begin{align*}
+a(p+e_x)&=b(p)-w(p),&
+a(p-e_x)+2w(p-e_x)&=b(p)+w(p),\\
+b(p+e_y)&=a(p)+w(p),&
+b(p-e_y)+2w(p-e_y)&=a(p)-w(p).
+\end{align*}
+Eliminating \(b\) in favour of \(a\), and putting \(D=e_x+e_y\) and \(D'=e_x-e_y\), gives
+\begin{equation}\label{eq:diag}
+a(p+D)-a(p)=w(p)-w(p+e_y),\qquad
+a(p+D')-a(p)=-w(p)+w(p-e_y).
+\end{equation}
+The two equations for \(a(p\pm e_x)\) give
+\[
+a(p+e_x)-a(p-e_x)=2w(p-e_x)-2w(p).
+\]
+Along \(D,D'\) from \(p-e_x\) to \(p+e_x\), \eqref{eq:diag} gives the same difference as \(w(p-e_x)+w(p)-w(p-e_x+e_y)-w(p+e_y)\). Equate the two expressions and use \(3\equiv-1\pmod4\). After translating the origin of the block, this gives
+\begin{equation}\label{eq:block}
+w(x,y)+w(x+1,y)+w(x,y+1)+w(x+1,y+1)=0.
+\end{equation}
+
+Suppose the mod-two reduction has weights \(\lambda(y)+\mu(x)\), and write \(w=\widetilde w+2z\), using the zero-one representatives of \(\lambda,\mu\). Then \(\widetilde w(x,y)=\lambda(y)+\mu(x)-2\lambda(y)\mu(x)\). Put \(\Lambda=\lambda(y)+\lambda(y+1)\) and \(U=\mu(x)+\mu(x+1)\) as integer sums. The four terms of \(\widetilde w\) in a block sum to \(2(\Lambda+U-\Lambda U)\). Thus \eqref{eq:block} forces the block sum of \(z\) to be \(\lambda'+\mu'+\lambda'\mu'\) modulo two, where \(\lambda',\mu'\) are the reductions of \(\Lambda,U\). Summing the blocks along a row or column counts each cell of that strip twice, so the sum vanishes modulo two. The row and column sums of the required array are \(n\lambda'\) and \(m\mu'\), respectively, because the differences telescope. Thus \(\lambda\) is constant if \(n\) is odd, and \(\mu\) is constant if \(m\) is odd.
+
+When both sides are even, \eqref{eq:diag} must close along \((n/2)(D+D')\) and \((m/2)(D-D')\). In the horizontal direction take \(D\) then \(D'\), and in the vertical direction take \(D\) then \(-D'\). This gives
+\begin{align*}
+a(p+2e_x)-a(p)&=w(p)+w(p+e_x)-w(p+e_y)-w(p+e_x+e_y),\\
+a(p+2e_y)-a(p)&=w(p)+w(p+2e_y)-2w(p+e_y).
+\end{align*}
+Summing over a full circuit gives
+\begin{align*}
+\sum_x\bigl(w(x,y)-w(x,y+1)\bigr)&=0,\\
+2\sum_y w(x,y)&=0.
+\end{align*}
+In the vertical sum, the positions of even and odd displacement have coefficients \(2\) and \(-2\), which agree modulo four. The block relation implies
+\(w(x,y)=(-1)^y u(x)+(-1)^x v(y)\): choose \(u(x)=w(x,0)\) and \(v(y)=w(0,y)-(-1)^y w(0,0)\), and use \eqref{eq:block} to fill every other entry. The two closing equations therefore give \(2\sum_x u(x)=2\sum_y v(y)=0\). Modulo two this says that each of \(\mu\) and \(\lambda\) has even sum. Their simultaneous shift by 1 does not affect this condition.
+
+\subsection{Explicit lifts and the coefficient group}
+
+The invariant \(J=\sum_c g(c)-h\pmod4\) lifts the sum of row parities. When \(m\) is even, put \(S_j(g)=\sum_y(-1)^y g(j,y)\). The first column formula below lifts \(Q_j+Q_{j+1}\). When \(n\) is odd the second lifts \(Q_j\). At the ant let \(s_y=(-1)^y\), \(a_j=\ind{x=j}\), \(b_j=\ind{x=j+1}\), and take \(t=(x-j-1)\bmod n\) in \(\{0,\ldots,n-1\}\).
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Quantity before adding the heading offset & \(N\) & \(E\) & \(S\) & \(W\)\\
+\midrule
+\(P_j:\ S_j(g)+S_{j+1}(g)\) & \(s_y(b_j-a_j)\) & \(2b_j\) & \(s_y(a_j-b_j)\) & \(2a_j\)\\
+\(U_j:\ S_j(g)+2(t+y+\ind{h\text{ vertical}})\) &
+ \(-s_ya_j\) & \(0\) & \(s_ya_j\) & \(2a_j\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Under a vertical step \(s_y\) changes sign, even at the wrap because \(m\) is even. The heading indicator changes on every step, cancelling the change in \(y\) or \(t\) modulo two except at the seam between \(j\) and \(j+1\). There \(t\) changes between \(0\) and \(n-1\), both even for odd \(n\). Thus the parity of \(t+y+\ind{h\text{ vertical}}\) changes precisely at that seam. Substitution in the rule gives the following changes, all zero modulo four:
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Initial heading & \(P_j\), right & \(P_j\), left & \(U_j\), right & \(U_j\), left\\
+\midrule
+\(N\) & \(2a_j(s_y+1)\) & \(2b_j(1-s_y)\) & \(2a_j(s_y+1)\) & \(4b_j\)\\
+\(E\) & \(2b_j(s_y-1)\) & \(-2b_j(s_y+1)\) & \(0\) & \(0\)\\
+\(S\) & \(2b_j(s_y+1)\) & \(2a_j(1-s_y)\) & \(4b_j\) & \(2a_j(1-s_y)\)\\
+\(W\) & \(2a_j(s_y-1)\) & \(-2a_j(s_y+1)\) & \(2a_j(s_y-1)\) & \(-2a_j(s_y+1)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Transpose coordinates and complement the grid to obtain row versions, since reflection exchanges left with right. The row lifts reduce to the stated row parities up to constants. The constant 1 and, when defined, the ant's alignment as a function taking values 0 or 1 are also mod-four invariants.
+
+These reductions attain the bounds just proved. With both sides odd the constant and \(J\) span the lifts. With \(m\) even and \(n\) odd the single-column lifts and the constant suffice, and the other mixed case transposes. With both sides even the adjacent pairs span the even-sum coefficient subspaces, of dimensions \(n-1\) for columns and \(m-1\) for rows. The constant 1 is the sum of all corrected parities, and each even-length parity sum is a sum of disjoint adjacent pairs. Alignment adds one dimension, so \(r=(n-1)+(m-1)+1=m+n-1\) in this case.
+
+The kernel of reduction consists of twice the mod-two invariants, of dimension \(d\). For a module \((\Z/4)^r\oplus(\Z/2)^s\) in the space of all weights and offsets, \(r\) is the dimension of its image on reduction and \(r+s=d\). This proves the mod-four assertion and shows that the explicit lifts and twice the mod-two invariants generate the entire module.
+
+For a general coefficient group, normalize \(f\) at one ant state in each move-graph component. Along any edge its increment lies in \(G[4]\) by \eqref{eq:local}. Thus all normalized weights and offsets lie in \(G[4]\), and the component constants give the direct factor \(G^c\). Let \(D_0\) be the abelian group presented by the normalized weight and offset variables with the integer relations \eqref{eq:local}. It has at most \(mn\) weight generators and \(4mn\) offset generators. The opposite-heading comparison and path integration from the reference states show that four times each generator is zero. Hence \(D_0\) is finite of exponent dividing four. Normalized invariants with values in \(G\) are homomorphisms from \(D_0\) into \(G\). The mod-four result gives \(\operatorname{Hom}(D_0,\Z/4)\cong(\Z/4)^{r-c}\oplus(\Z/2)^s\) after splitting off the \(c\) constants. For each \(k\mid 4\), evaluation at \(1\) identifies \(\operatorname{Hom}(\Z/k,\Z/4)\) with the cyclic subgroup of order \(k\) in \(\Z/4\). Thus \(D_0\) and \(\operatorname{Hom}(D_0,\Z/4)\) have the same cyclic factors. Each factor \(\Z/k\) contributes \(G[k]\) for target \(G\), giving the claimed formula.
+
+\section{Reduced returns}\label{sec:returns}
+
+Write \(F\) for the ant update and \(K_0=R\), \(K_1=L\). Let \(g^p\) be \(g\) with the bit at \(p\) flipped. The maps
+\[
+A(g,p,h)=(g^p,p,-K_{g(p)}h),\qquad
+M(g,p,h)=(g,p-h,-h)
+\]
+are involutions, and \(F=MA\). In particular \(MFM=F^{-1}\). Let \(\Gamma\) consist of translations and the lattice rotations and reflections preserving the rectangular torus. Rotations preserve colours, and reflections complement them. These are symmetries of \(F\) since reflection interchanges the two turns. They also commute with \(M\), hence with \(A\). The action on states is free. A translation followed by a rotation can fix the ant's cell and heading only if it is the identity. A complementing reflection fixing the cell would flip its colour.
+
+The period of a state in the quotient by \(\Gamma\) is its \emph{reduced period}. The induced involution \(\overline A\) has no fixed points. A symmetry taking \(A(g,p,h)\) to \((g,p,h)\) must fix \(p\). A rotation would leave the changed bit at \(p\) unchanged. A reflection must take a perpendicular heading to \(h\), so it is diagonal and requires a square board. Its mirror through \(p\) fixes another cell, which would be complemented despite being unchanged by \(A\).
+
+A state is fixed by \(\overline M\) precisely when it has one of two symmetries. The grid can be invariant under the half-turn \(v\mapsto 2p-h-v\), or it can be complementary under the reflection across the line through \(p-h/2\) perpendicular to \(h\). These are the only isometries that send \((p,h)\) to \((p-h,-h)\). On an even-by-even torus the normal coordinate map has no fixed cells. The two types are disjoint, since their site maps agree on the line of lattice cells through \(p\) parallel to \(h\) and would require both equal and opposite colours there.
+
+Let \(V\) be the size of the invariant fibre containing the blank state with the ant facing north at the origin. Here a fibre means all states with identical values of every affine invariant, or equivalently of the mod-four generators. Let \(H\) and \(B\) count the half-turn and complement-reflection types in that fibre, and put \(S=H+B\). Composing an affine invariant with a symmetry or with \(M\) gives another affine invariant. For \(M\), conservation follows from \(MFM=F^{-1}\). Thus \(\Gamma\) and \(M\) map fibres to fibres. The image of the blank state under \(M\) is symmetry-equivalent to it, so the union of the symmetry images of the blank fibre is preserved by \(M\), \(F\) and \(A\). Every fibre in the union has the same counts \(V\) and \(S\). As the action of \(\Gamma\) is free, the ratio of the quotient class size to its \(\overline M\)-fixed count is \(V/S\).
+
+On the quotient class, draw an edge for each transposition of \(\overline A\) and \(\overline M\), retaining both edges if they connect the same pair. This gives alternating cycles and paths. Each path starts and ends with an \(\overline A\)-edge, and its endpoints are \(\overline M\)-fixed. For example, a path on six vertices has edges
+\[
+0\mathrel{\overset{\overline A}{-}}1
+ \mathrel{\overset{\overline M}{-}}2
+ \mathrel{\overset{\overline A}{-}}3
+ \mathrel{\overset{\overline M}{-}}4
+ \mathrel{\overset{\overline A}{-}}5.
+\]
+Numbering the vertices of a path in order, the product \(\overline M\overline A\) advances along the even vertices and returns along the odd vertices. It forms a single orbit with two fixed points of \(\overline M\). If \(\phi\) is the fraction of the quotient class in these orbits, the mean reduced period over the \(\overline M\)-fixed points is exactly \(\phi z\), where
+\begin{equation}\label{eq:scale}
+z=\frac{2V}{S}.
+\end{equation}
+The counts determine this reference scale. The fraction \(\phi\) depends on how the involutions are paired.
+
+For comparison, keep the second involution fixed with \(s_0\) fixed points on \(v_0\) vertices and choose the first involution as a uniform perfect matching. Start at one fixed point. At the \(j\)-th matching reveal, \(v_0-2j+1\) partners remain possible, of which \(s_0-1\) are other fixed points. The chance that the path uses more than \(k\) matching edges is therefore
+\[
+\prod_{j=1}^k\left(1-\frac{s_0-1}{v_0-2j+1}\right).
+\]
+A path with \(k\) matching edges gives a period \(2k\). If \(s_0\to\infty\) and \(s_0/v_0\to0\), put \(k=\lfloor x v_0/s_0\rfloor\) for fixed \(x\ge0\). The sum of the fractions in the product tends to \(x\) while the largest fraction tends to zero. Taking logarithms gives the exponential survival function \(e^{-x}\) at scale \(2v_0/s_0\). This calculation is for the uniform matching comparison. The ant's matching is determined by its update rule.
+
+\section{Exact fibre counts}
+
+\subsection{Even-by-even tori}
+
+Suppose \(m,n\) are even and fix a position and heading with blank alignment. Subtracting their offsets from the mod-four generators gives the adjacent sums of signed columns and signed rows. The mod-two generators give the parity of each signed sum. The row generators obtained by transposition and complementation negate the signed row sums because \(n\) is even. For either cyclic margin vector, there are at most two possibilities for the first entry modulo four, and each determines the remaining entries by subtraction from the adjacent sums. The last equation checks closure.
+
+For each candidate pair of signed margin vectors, use
+\[
+\chi(x,y)=(x+y)\bmod 2,\qquad b(x,y)=g(x,y)\mathbin{\oplus}\chi(x,y),
+\]
+where \(\mathbin{\oplus}\) is addition modulo two. If \(C_x\) and \(D_y\) are the column and row sums of \(b\), the signed margins of \(g\) are \((-1)^x(C_x-m/2)\) and \((-1)^y(D_y-n/2)\), respectively. The remaining generator \(J\) prescribes the number of black cells modulo four. Using \(g=b+\chi-2b\chi\) as integers gives
+\begin{align*}
+\sum_{x,y}g(x,y)
+ &=\frac{mn}{2}+\sum_x C_x-2\sum_{x+y\text{ odd}} b(x,y)\\
+ &\equiv\frac{mn}{2}+\sum_x C_x
+   -2\left(\sum_{x\text{ odd}} C_x+\sum_{y\text{ odd}} D_y\right)\pmod4.
+\end{align*}
+The odd rows and columns count each complemented cell once, and each odd--odd intersection contributes a multiple of four after multiplication by \(-2\). Thus the black count can be checked directly on the candidate residues.
+
+Let \(i=\sqrt{-1}\). For column frequencies \(t_x\in\{0,1,2,3\}\), the weight of binary rows with sum \(\rho\) modulo four is
+\[
+P_\rho(t)=\frac14\sum_{u=0}^3 i^{-u\rho}\prod_x(1+i^{t_x+u}).
+\]
+The number with the prescribed row and column residues is
+\[
+4^{-n}\sum_{t\in\{0,1,2,3\}^n} i^{-\sum_x t_x C_x}\prod_y P_{D_y}(t).
+\]
+These formulas follow by applying the root-of-unity filter first to rows and then to columns. As in \cite{mukherjee}, the row factors depend on the multiplicities of the four frequencies. A table indexed by these multiplicities sums the column phase as each column is processed, with at most \(\binom{n+3}{3}\) table entries at a stage. Summing over accepted margin assignments and ant states gives \(V\).
+
+To count the two fixed sets, take a vertical heading. For a horizontal heading, transpose the grid and the margin conditions. Both site maps pair rows with opposite parity. For the half-turn, the column map \(\sigma(x)=2p_x-x\) preserves parity. The checkerboard change sends equal paired colours of \(g\) to opposite bits of \(b\). Choose one row from each pair. The other row has sum complementary to \(n\), which first checks the two prescribed row residues. In the full grid, a column has sum
+\[
+\frac m2+\sum_{\text{chosen }y}\bigl(b(x,y)-b(\sigma(x),y)\bigr).
+\]
+Fixed columns must have residue \(m/2\), and each distinct column pair has opposite deviations from \(m/2\). One filter variable for the difference on a column pair supplies frequencies \(t,-t\) to its columns. Fixed columns have frequency zero. Again one aggregates phase factors by frequency multiplicities, now adding both frequencies at each column pair. This counts \(H\).
+
+For the complementing reflection the checkerboard change sends opposite paired colours of \(g\) to equal bits of \(b\). Row residues must agree in pairs, and each column residue must be even. Its half prescribes the column parity over the chosen rows. Use frequencies \(0,2\) and divide by two per column for this last filter. This counts \(B\).
+
+With \(p\) rows and \(q\) columns, each of the three filters has \(O(q)\) stages and \(O(q^3)\) multiplicity states per stage. At a final tuple, the four row polynomials take \(O(q)\) arithmetic operations and assembling their product takes \(O(p)\). Over the \(4mn\) ant states, at most four margin pairs per state and possible transposition, the count uses \(O(mn(m+n)L^3)\) arithmetic operations, where \(L=\max(m,n)\). Integer real and imaginary parts have \(O(mn)\) bits, since at most \(4^{m+n}\) frequency assignments occur, each with at most \(2^{mn}\) grid terms. Using indexed tables and schoolbook integer arithmetic gives a bit bound of \(O((mn)^3(m+n)L^3)\).
+
+On an even-by-even torus with \(n\ge4\), the north-facing blank fibre has \(B=0\) exactly when \(m\equiv2\pmod4\). With a horizontal heading, a complementing reflection gives \(n/2\) black cells in every row. The ant offset makes one corrected row parity differ from the others, whereas the blank label has every row parity zero. With a vertical heading at \((x,y)\), every column has \(m/2\) black cells. The blank column label requires \(m/2+\ind{j=x}=\ind{j=0}\) modulo two, so a column outside \(\{0,x\}\) forces \(m/2\) even. Conversely, if \(4\mid m\), colour rows \(0,\ldots,m/2-1\) black and the rest white, and place the ant at the blank position and heading. Reflection sends each row to its complementary partner, the signed margins and the parity contributions vanish, and the total black count is divisible by four. The affine label is therefore the blank one.
+
+\subsection{Odd-by-odd tori}
+
+\begin{oddcount}
+For \(m,n\) odd, put \(\nu=(m-1)(n-1)\). Then
+\[
+ V=mn\,2^{\nu+1},\qquad H=m\,2^{\nu/2+1},\qquad B=0,\qquad z=2n\,2^{\nu/2}.
+\]
+\end{oddcount}
+
+\begin{proof}
+At a fixed ant pose, the blank label prescribes row and column parities and the total black count modulo four. For each position and heading axis the compatible margins leave \(\nu\) free bits. Opposite headings require the two possible total-count residues of that parity and partition these \(2^\nu\) grids, giving \(V\). Each complementing reflection has a fixed cell, so \(B=0\).
+
+For a half-turn with a vertical heading, the column parities have support \(\{0,x\}\) when \(x\ne0\) and vanish when \(x=0\). Reflection of the column index about \(x\) fixes only \(x\), so these parities require \(x=0\). With a horizontal heading, column zero alone is odd and must be the unique fixed column. There are \(m\) eligible positions per heading. Choose one even-parity row for each of the \((m-1)/2\) nonfixed row pairs. The column parities force the bits of the fixed row, and its parity is then automatic. The parity of the number of black cell pairs is the sum of the chosen rows' bits in the fixed column modulo two. Indeed, the chosen rows have even parity and the bits forced in the paired columns of the fixed row contribute the sum of the remaining chosen-row bits. This functional is nonconstant and \(J\) selects one of its two values. Each of the \(4m\) eligible poses therefore contributes \(2^{\nu/2-1}\) grids.
+\end{proof}
+
+\subsection{Mixed side lengths}
+
+Rotate if needed so that \(m\) is even and \(n\) is odd. The initial blank heading is north without rotation and east after the rotation \((x,y)\mapsto(y,-x)\). Put \(b(x,y)=g(x,y)\oplus(y\bmod 2)\). At a fixed ant pose, the single-column lifts prescribe the residues \(C_x\) of the column sums modulo four. The row labels prescribe the parities \(D_y\) of the transformed row sums. The check from \(J\) now uses
+\[
+\sum_{x,y}g(x,y)\equiv \frac{mn}{2}+\sum_x C_x-2\sum_{y\text{ odd}}D_y\pmod4.
+\]
+For \(V\), use the ordinary column filter with the row polynomial for parity \(\rho\),
+\[
+P_\rho(t)=\tfrac12\left(\prod_x(1+i^{t_x})+(-1)^\rho\prod_x(1-i^{t_x})\right).
+\]
+
+For a half-turn with a vertical heading, the row map pairs rows of opposite parity. Their transformed bits are complementary. Use the column-difference filter from the even-by-even case with the parity row polynomial and require \(D_a+D_b=1\) for each row pair. The unique fixed column has sum \(m/2\).
+
+With a horizontal heading there are two fixed rows and one fixed column \(c\). Transformed partner rows are column reversals of each other, so their parities must agree. On each fixed row the bit in \(c\) equals that row's parity. Subtract these two bits from \(C_c\). The residue must be even. Its half gives the column parity over the chosen rows. At each other column pair the targets must agree. A chosen row and its partner contribute the sum of the two paired bits to each column. Each fixed row contributes one free bit to both columns. Thus frequency \(t\) at a pair applies to both chosen-row columns and carries the factor \((1+i^t)^2\) for the free bits. Column \(c\) uses frequencies \(0,2\). The same multiplicity bound applies.
+
+A complementing reflection with horizontal heading fixes a cell because the width is odd. With a vertical heading and north blank label, the paired rows would have opposite parities since their length is odd, contrary to the blank row labels. With a vertical heading and east blank label, every column would have \(m/2\) black cells. Its parity would be constant across columns, whereas the blank column labels require a single odd column at the ant. Thus \(B=0\) in both mixed orientations.
+
+\section{Examples and a short-period family}
+
+The table gives the exact counts and scale \eqref{eq:scale}, the blank reduced period \(T\), and the ratio \(T/z\). The periods agree with Harris's table \cite{harris} after division by the indicated return multipliers. OEIS A309251 catalogues the full periods for square sizes 1 through 9 \cite{oeis}. Dimensions are rows by columns. Interchanging them compares north and east starts on the same rectangle.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+Torus & \(V\) & \(H\) & \(B\) & \(z\) & \(T\) & \(T/z\)\\
+\midrule
+\(3\times3\) & \(288\) & \(24\) & \(0\) & \(24\) & \(22\) & \(0.917\)\\
+\(4\times4\) & \(832\) & \(16\) & \(16\) & \(52\) & \(48\) & \(0.923\)\\
+\(4\times6\) & \(25\,728\) & \(80\) & \(64\) & \(1\,072/3\) & \(696\) & \(1.948\)\\
+\(5\times6\) & \(4\,426\,752\) & \(544\) & \(0\) & \(276\,672/17\) & \(16\,804\) & \(1.033\)\\
+\(6\times4\) & \(25\,728\) & \(64\) & \(0\) & \(804\) & \(96\) & \(0.119\)\\
+\(6\times5\) & \(4\,426\,752\) & \(1\,632\) & \(0\) & \(92\,224/17\) & \(4\,184\) & \(0.771\)\\
+\(6\times6\) & \(7\,229\,440\) & \(896\) & \(0\) & \(112\,960/7\) & \(4\,592\) & \(0.285\)\\
+\(8\times8\) & \(11\,008\,571\,604\,992\) & \(796\,672\) & \(581\,632\) & \(10\,750\,558\,208/673\) & \(5\,751\,232\) & \(0.360\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+On \(10\times10\), the counts are \(V=4\,055\,917\,994\,625\,640\,431\,616\), \(H=11\,283\,464\,192\), and \(B=0\). This gives the reference scale \(z=30\,944\,198\,567\,395\,328/43\,043\), approximately \(7.1891\times10^{11}\). My simulation independently reproduces Harris's reported \(150\,192\,928\,160\)-step period \cite{harris}, about \(0.209z\). The returning symmetry is the identity, so this is both the reduced and the full period. On \(12\times12\), the count gives \(z\approx1.5309\times10^{17}\).
+
+Run the commands below from the directory containing the ancillary files. Both use Python 3.10 or later. The first checks the counts by direct enumeration on ten small boards covering all side parities before counting the requested case. The second checks small blank periods, the invariant calculations, the 24-step construction on two boards, and the exact blank-fibre scales \(24\), \(104\), and \(52\) on \(3\times3\), \(3\times4\), and \(4\times3\), respectively. It checks the mean-period identity on the entire reduced \(3\times3\) state space, where the scale is \(32\).
+\begin{quote}
+\texttt{python -B count\_blank\_class.py 10 10 --check}\\
+\texttt{python -B verify\_ant.py}
+\end{quote}
+The file \texttt{blank-10x10.json} records the separate \(10\times10\) orbit calculation. To repeat it with the accompanying simulator, run \texttt{node ant.js blank 10 10 150192928160}.
+
+\subsection{Exact small-board period distributions}
+
+The comparison in Section~\ref{sec:returns} concerns the distribution of periods over time-reversal fixed points. For three small boards I enumerated the blank fibre by matching column residues of two row blocks, then took its image in the symmetry quotient. I traversed the resulting permutation and counted each cycle meeting the fixed set once. Every such cycle contains two fixed points, so these counts give the distribution from a uniform fixed point. The CDF gap below is the maximum absolute difference between that distribution function and \(1-e^{-t/z}\).
+
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Torus & Reduced states & Fixed points & \(\phi\) & Mean period & CDF gap\\
+\midrule
+\(4\times4\) & \(416\) & \(16\) & \(12/13\) & \(48\) & \(0.265\)\\
+\(4\times6\) & \(12\,864\) & \(72\) & \(127/134\) & \(1\,016/3\) & \(0.122\)\\
+\(6\times4\) & \(12\,864\) & \(32\) & \(164/201\) & \(656\) & \(0.512\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On \(6\times4\), ten of the sixteen symmetric cycles have period at most 96. The observed fraction \(5/8\) compares with \(1-e^{-96/804}\approx 0.113\) in the exponential reference. The exact finite uniform-matching calculation in Section~\ref{sec:returns} gives about \(0.110\). The same cutoff on \(4\times6\) gives \(11/36\). On both rectangles the shortest symmetric cycles traverse the full width and back within two adjacent rows. There are four such cycles of period 16 on \(6\times4\) and two of period 24 on \(4\times6\). The command \texttt{python -B orbit\_distribution.py} prints the histograms and checks these walks by lifting the ant's steps to the integer lattice.
+
+\subsection{A 24-step orbit}
+
+\begin{proposition}
+For every even \(m\ge6\), the invariant fibre of the north-facing blank state on \(m\times6\) contains a half-turn symmetric state of reduced period 24.
+\end{proposition}
+
+\begin{proof}
+Place the ant at \((0,0)\) facing north. Starting at \(x=0\), write rows \(0,1\) as \texttt{000011} and rows \(-2,-1\) as \texttt{011000}. Keep all other rows white. Each signed row sum is zero, and within each pair the signed column contributions cancel. All row and column parities vanish and the number of black cells is eight. The ant has the same position, heading and alignment as in the blank state, so the generators give the same label. The half-turn \((x,y)\mapsto(-x,-1-y)\) preserves the grid.
+
+The first twelve reads are
+\[
+\begin{array}{rrrrrr}
+(0,0)&(1,0)&(1,-1)&(2,-1)&(2,0)&(3,0)\\
+(3,-1)&(2,-1)&(2,0)&(1,0)&(1,-1)&(0,-1).
+\end{array}
+\]
+The turns are \texttt{RRLLRRRRLLRR}. The ant returns to \((0,0)\) facing north with rows \(0,-1\) now \texttt{100111}, \texttt{111100}. The next twelve reads are the reflections of the listed positions under \(x\mapsto-x\), with turns \texttt{LLRRLLLLRRLL}. This restores the two rows and the ant.
+
+A reduced return at step \(t\) shifts the cyclic turn word by \(t\). It preserves the letters for a rotation and exchanges them for a reflection. The unique maximal runs of four right turns and four left turns force \(t\equiv0\pmod{24}\) in the first case and \(t\equiv12\pmod{24}\) in the second. At step 12 the grid has twelve black cells. A complementing reflection of the initial grid has \(6m-8>12\). The reduced period is 24.
+\end{proof}
+
+Rows \(1\) and \(-2\) are never read on this orbit, so it contains no monochromatic grid and is distinct from the blank orbit for every stated \(m\). On \(6\times6\), for example, the same affine fibre contains reduced periods \(24\) and \(4\,592\). The indicator of the blank orbit is therefore a non-affine conserved function. Whether conserved polynomials of bounded degree in the cell colours can distinguish such orbits uniformly across torus sizes is a separate question.
+
+\paragraph{Disclosure.} The assistance of generative artificial intelligence was used in the development and implementation of code, though not in the formulation of the ideas behind the code.
+
+\begin{thebibliography}{10}
+\setlength{\itemsep}{0pt}
+
+\bibitem{langton}
+C. G. Langton,
+Studying artificial life with cellular automata,
+\emph{Physica D} \textbf{22}(1--3) (1986), 120--149.
+\href{https://doi.org/10.1016/0167-2789(86)90237-X}{doi:10.1016/0167-2789(86)90237-X}.
+
+\bibitem{gale}
+D. Gale, J. Propp, S. Sutherland, and S. Troubetzkoy,
+Further travels with my ant,
+\emph{Math. Intelligencer} \textbf{17}(3) (1995), 48--56.
+\href{https://doi.org/10.1007/BF03024370}{doi:10.1007/BF03024370}.
+
+\bibitem{ledbetter}
+D. Ledbetter,
+Answer to \emph{What is the period of Langton's ant on a torus?},
+\emph{Mathematics Stack Exchange}, 11 August 2019, revised 23 August 2019.
+\href{https://math.stackexchange.com/questions/3296855/what-is-the-period-of-langtons-ant-on-a-torus\#3319606}{Question 3296855, answer 3319606}.
+
+\bibitem{jillhewar}
+A. Jillhewar,
+Finite-support periodic highways of Langton's ant: necessary conditions, transverse exclusions, and exact search,
+Research Square preprint, 30 July 2026.
+\href{https://doi.org/10.21203/rs.3.rs-10516269/v1}{doi:10.21203/rs.3.rs-10516269/v1}.
+
+\bibitem{tsukiji}
+T. Tsukiji and T. Hagiwara,
+Recognizing the repeatable configurations of time-reversible generalized Langton's ant is PSPACE-hard,
+\emph{Algorithms} \textbf{4}(1) (2011), 1--15.
+\href{https://doi.org/10.3390/a4010001}{doi:10.3390/a4010001}.
+
+\bibitem{hagiwara}
+T. Hagiwara and T. Tsukiji,
+Hardness of approximation for Langton's ant on a twisted torus,
+\emph{Algorithms} \textbf{13}(12) (2020), Article 344.
+\href{https://doi.org/10.3390/a13120344}{doi:10.3390/a13120344}.
+
+\bibitem{mukherjee}
+S. Mukherjee and S. Mukherjee,
+Counting on matrices,
+\emph{Enumer. Comb. Appl.} \textbf{1}(3) (2021), Article S2R23.
+\href{https://doi.org/10.54550/ECA2021V1S3R23}{doi:10.54550/ECA2021V1S3R23}.
+
+\bibitem{roberts}
+J. A. G. Roberts and F. Vivaldi,
+A combinatorial model for reversible rational maps over finite fields,
+\emph{Nonlinearity} \textbf{22}(8) (2009), 1965--1982.
+\href{https://doi.org/10.1088/0951-7715/22/8/011}{doi:10.1088/0951-7715/22/8/011}.
+
+\bibitem{harris}
+C. Harris,
+Answer to \emph{What is the period of Langton's ant on a torus?},
+\emph{Mathematics Stack Exchange}, 18 July 2019, revised 19 July 2019.
+\href{https://math.stackexchange.com/questions/3296855/what-is-the-period-of-langtons-ant-on-a-torus/3297118\#3297118}{Question 3296855, answer 3297118}.
+
+\bibitem{oeis}
+A. Gritsevskiy,
+Period of Langton's ant on an \(n\times n\) torus,
+\emph{The On-Line Encyclopedia of Integer Sequences}, 2019.
+\href{https://oeis.org/A309251}{A309251}.
+
+\end{thebibliography}
+\end{document}

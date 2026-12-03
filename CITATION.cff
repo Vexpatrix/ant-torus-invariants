@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the manuscript archived on Zenodo.
+title: Affine invariants and exact recurrence scales for Langton's ant on a torus
+authors:
+- family-names: Duncan
+  given-names: Daniel
+  orcid: https://orcid.org/0009-0007-4983-5980
+repository-code: https://github.com/Vexpatrix/ant-torus-invariants
+license: CC-BY-4.0
+keywords:
+- Langton's ant
+- conserved quantities
+- reversible permutations
+- binary matrices
+- combinatorics
+- cellular automata
+- affine invariants
+preferred-citation:
+  type: unpublished
+  title: Affine invariants and exact recurrence scales for Langton's ant on a torus
+  authors:
+  - family-names: Duncan
+    given-names: Daniel
+    orcid: https://orcid.org/0009-0007-4983-5980
+  date-published: '2026-11-24'
+  year: 2026
+  doi: 10.5281/zenodo.24489039
+  url: https://doi.org/10.5281/zenodo.24489039
+  notes: Preprint deposited on Zenodo.
