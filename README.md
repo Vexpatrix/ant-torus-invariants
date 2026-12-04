@@ -1,6 +1,6 @@
 # Affine invariants and exact recurrence scales for Langton's ant on a torus
 
-**Daniel Duncan** · Independent Researcher · ORCID [0009-0007-4983-5980](https://orcid.org/0009-0007-4983-5980)
+**Daniel Duncan** · Independent Researcher · ORCID [0009-0007-4983-5980](https://orcid.org/0009-0007-4983-5980) · [Research website](https://danielduncanresearch.com/)
 
 [![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24489039.svg)](https://doi.org/10.5281/zenodo.24489039) · [CC BY 4.0](LICENSE)
 
